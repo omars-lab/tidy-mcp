@@ -14,15 +14,11 @@ from pydantic import Field
 import base64
 from zlib import compress
 import string
-import six
 
 import requests
 import os
 
-if six.PY2:
-    from string import maketrans
-else:
-    maketrans = bytes.maketrans
+maketrans = bytes.maketrans
 
 plantuml_alphabet = string.digits + string.ascii_uppercase + string.ascii_lowercase + '-_'
 base64_alphabet   = string.ascii_uppercase + string.ascii_lowercase + string.digits + '+/'
